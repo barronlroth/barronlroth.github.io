@@ -110,6 +110,32 @@
   --black: #000;
   --accent-red: #ee4957;
   --accent-purple: #a95493;
+
+  /* Theme-dependent tokens (light defaults) */
+  color-scheme: light;
+  --button-fg: var(--black);
+  --button-border: var(--black);
+}
+
+/* Dark theme: follows the OS preference. Low-saturation warm charcoal
+   rather than a straight inversion; media is never inverted. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg-color: #161413;
+    --text-color: #e4ded7;
+    --button-bg: #22201e;
+    --button-fg: #e4ded7;
+    --button-border: #e4ded7;
+    --dm-1: #5B95F7;
+    --dm-2: #649DF8;
+    --dm-3: #6EA6F9;
+    --dm-4: #79AFFA;
+    --dm-5: #85B9FB;
+    --dm-6: #92C3FC;
+    --dm-7: #A0CDFD;
+    --dm-8: #AFD7FF;
+  }
 }
 
 *,
@@ -131,6 +157,7 @@ body {
   font-family: 'AwesomeSerif', Georgia, serif;
   font-size: 20px;
   line-height: 1.4;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 h1,
@@ -466,10 +493,10 @@ a {
 
 .button {
   display: inline-block;
-  border: 2px solid var(--black);
+  border: 2px solid var(--button-border);
   background-color: var(--button-bg);
-  box-shadow: 4px 4px 0 0 var(--black);
-  color: var(--black);
+  box-shadow: 4px 4px 0 0 var(--button-border);
+  color: var(--button-fg);
   border-radius: 10px;
   padding: 22px 54px;
   font-family: 'Circular', Arial, sans-serif;
@@ -482,7 +509,7 @@ a {
 }
 
 .button:hover {
-  box-shadow: 2px 4px 0 0 var(--black);
+  box-shadow: 2px 4px 0 0 var(--button-border);
 }
 
 /* Card Media & 3D Hover Tilt */
@@ -741,21 +768,21 @@ a {
 .deepmind-hover .dl:nth-child(8) { --i: 13; }
 
 .deepmind-hover:hover .dl:nth-child(1),
-.deepmind-hover.active .dl:nth-child(1) { color: #0B47B0; }
+.deepmind-hover.active .dl:nth-child(1) { color: var(--dm-1, #0B47B0); }
 .deepmind-hover:hover .dl:nth-child(2),
-.deepmind-hover.active .dl:nth-child(2) { color: #1156C6; }
+.deepmind-hover.active .dl:nth-child(2) { color: var(--dm-2, #1156C6); }
 .deepmind-hover:hover .dl:nth-child(3),
-.deepmind-hover.active .dl:nth-child(3) { color: #1665DA; }
+.deepmind-hover.active .dl:nth-child(3) { color: var(--dm-3, #1665DA); }
 .deepmind-hover:hover .dl:nth-child(4),
-.deepmind-hover.active .dl:nth-child(4) { color: #1A73E8; }
+.deepmind-hover.active .dl:nth-child(4) { color: var(--dm-4, #1A73E8); }
 .deepmind-hover:hover .dl:nth-child(5),
-.deepmind-hover.active .dl:nth-child(5) { color: #2684F3; }
+.deepmind-hover.active .dl:nth-child(5) { color: var(--dm-5, #2684F3); }
 .deepmind-hover:hover .dl:nth-child(6),
-.deepmind-hover.active .dl:nth-child(6) { color: #3695FA; }
+.deepmind-hover.active .dl:nth-child(6) { color: var(--dm-6, #3695FA); }
 .deepmind-hover:hover .dl:nth-child(7),
-.deepmind-hover.active .dl:nth-child(7) { color: #4BA7FF; }
+.deepmind-hover.active .dl:nth-child(7) { color: var(--dm-7, #4BA7FF); }
 .deepmind-hover:hover .dl:nth-child(8),
-.deepmind-hover.active .dl:nth-child(8) { color: #63B8FF; }
+.deepmind-hover.active .dl:nth-child(8) { color: var(--dm-8, #63B8FF); }
 
 /* Shopify green sweep on hover */
 .shopify-hover {
