@@ -918,8 +918,13 @@ a {
     border: none;
   }
 
+  .project-content {
+    padding-top: 24px;
+  }
+
   .project-media {
     order: -1;
+    padding-bottom: 0;
   }
 
   .project-heading,
@@ -1029,6 +1034,7 @@ a {
   }
 
   .project-content {
+    padding-top: 20px;
     padding-inline: 15px;
   }
 
